@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reuben Kotei Neequaye — Web Developer</title>
+<meta name="description" content="Reuben Kotei Neequaye — web developer building clean, fast, responsive websites with HTML, CSS, and JavaScript. See Brewline, Tally, and SkyCast.">
+<meta property="og:title" content="Reuben Kotei Neequaye — Web Developer">
+<meta property="og:description" content="Clean, fast, responsive websites. Projects: Brewline, Tally, SkyCast.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://neequaye.dev/">
+<meta property="og:image" content="https://neequaye.dev/reuben.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://neequaye.dev/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8431c'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='700' font-size='30' fill='white' text-anchor='middle'%3ERN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+  /* Layout: editorial scroll — cream hero split (name + photo), a black "focus" band with an accordion, then projects / services / contact */
+  :root {
+    --bg: #f4efe3;
+    --surface: #fbf8f0;
+    --fg: #1a1613;
+    --muted: #6f685d;
+    --line: #e2dccd;
+    --accent: #e8431c;
+    --accent-ink: #ffffff;
+    --accent-soft: #fbe3d6;
+    --band: #141210;
+    --band-fg: #f4efe3;
+    --band-muted: #9a938a;
+    --band-line: #2e2a25;
+    --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --body: "Inter", system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #15120d;
+      --surface: #1d1913;
+      --fg: #f2ece0;
+      --muted: #a39b8e;
+      --line: #302a22;
+      --accent: #f1561f;
+      --accent-soft: #3a1c10;
+      --band: #0c0a07;
+      --band-fg: #f2ece0;
+      --band-muted: #8f887c;
+      --band-line: #2a251e;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #15120d;
+    --surface: #1d1913;
+    --fg: #f2ece0;
+    --muted: #a39b8e;
+    --line: #302a22;
+    --accent: #f1561f;
+    --accent-soft: #3a1c10;
+    --band: #0c0a07;
+    --band-fg: #f2ece0;
+    --band-muted: #8f887c;
+    --band-line: #2a251e;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; margin: 0; line-height: 1.12; text-wrap: balance; }
+  p { margin: 0; }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  .wrap {
+    max-width: 1080px; margin: 0 auto;
+    padding-left: max(22px, env(safe-area-inset-left, 0px));
+    padding-right: max(22px, env(safe-area-inset-right, 0px));
+  }
+
+  /* ---- Nav ---- */
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+  nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 25; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding-block: 15px; gap: 18px; }
+  .logo { font-family: var(--display); font-weight: 700; font-size: 0.8rem; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; }
+  .logo b { display: block; color: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: 26px; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: color .15s; }
+  .nav-links a:hover { color: var(--fg); }
+  .btn-touch { background: var(--band); color: var(--band-fg); padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; text-decoration: none; transition: transform .12s; white-space: nowrap; }
+  .btn-touch:hover { transform: translateY(-2px); }
+  @media (max-width: 760px) { .nav-links a:not(.btn-touch) { display: none; } }
+
+  /* ---- Hero ---- */
+  .hero { padding-block: clamp(32px, 6vw, 60px); }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 4vw, 48px); align-items: stretch; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; }
+  .hero h1 { font-weight: 700; font-size: clamp(2.8rem, 8vw, 5rem); letter-spacing: -0.03em; color: var(--accent); line-height: 0.95; }
+  .hero .bio { margin-top: 24px; max-width: 42ch; color: var(--fg); font-size: 1.02rem; }
+  .stack { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 32px; max-width: 320px; }
+  .stack .tile { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 10px; display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 0.72rem; color: var(--fg); background: var(--surface); }
+  .stack .tile.dark { background: var(--band); color: var(--band-fg); border-color: var(--band); }
+
+  .hero-photo { position: relative; min-height: 340px; border-radius: 14px; overflow: hidden; background: var(--accent); display: grid; place-items: center; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .hero-cta a { text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 12px 22px; border-radius: 9px; transition: transform .12s; }
+  .hero-cta a:hover { transform: translateY(-2px); }
+  .hero-cta .primary { background: var(--accent); color: var(--accent-ink); }
+  .hero-cta .ghost { border: 1px solid var(--line); color: var(--fg); background: var(--surface); }
+  .avail { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
+  .avail::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2fa15a; box-shadow: 0 0 0 3px color-mix(in srgb, #2fa15a 25%, transparent); }
+
+  @media (max-width: 760px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-photo { order: -1; min-height: 300px; }
+    .stack { margin-inline: auto; }
+  }
+
+  /* ---- Focus band (dark accordion) ---- */
+  .band { background: var(--band); color: var(--band-fg); }
+  .band .wrap { padding-block: clamp(44px, 7vw, 72px); }
+  .band .eyebrow { font-family: var(--mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  .band .lead { font-family: var(--display); font-weight: 500; font-size: clamp(1.4rem, 3.4vw, 2rem); letter-spacing: -0.01em; margin-top: 16px; max-width: 24ch; line-height: 1.25; }
+  .accordion { margin-top: 38px; border-top: 1px solid var(--band-line); }
+  details { border-bottom: 1px solid var(--band-line); }
+  summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 4px; font-family: var(--display); font-weight: 600; font-size: clamp(1.25rem, 3vw, 1.7rem); letter-spacing: -0.01em; }
+  summary::-webkit-details-marker { display: none; }
+  summary .mk { flex: none; width: 30px; height: 30px; display: grid; place-items: center; color: var(--accent); transition: transform .2s; font-size: 1.3rem; }
+  details[open] summary .mk { transform: rotate(45deg); }
+  details .inner { padding: 0 4px 24px; color: var(--band-muted); max-width: 60ch; font-size: 1rem; }
+
+  /* ---- Sections ---- */
+  section.block { padding-block: clamp(46px, 7vw, 74px); }
+  .sec-eyebrow { font-family: var(--mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+  .sec-lead { font-family: var(--display); font-weight: 500; font-size: clamp(1.4rem, 3.2vw, 1.9rem); letter-spacing: -0.01em; margin-top: 14px; max-width: 28ch; line-height: 1.25; }
+
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; margin-top: 36px; }
+  .project { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; min-width: 0; }
+  .project:hover { transform: translateY(-4px); box-shadow: 0 16px 34px color-mix(in srgb, var(--fg) 12%, transparent); }
+  .project .thumb { height: 150px; background: var(--accent); display: grid; place-items: center; }
+  .project .pbody { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .project h3 { font-size: 1.2rem; }
+  .project p { color: var(--muted); font-size: 0.93rem; flex: 1; }
+  .project .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .project .tags span { font-family: var(--mono); font-size: 0.7rem; color: var(--accent); background: var(--accent-soft); padding: 3px 9px; border-radius: 6px; }
+  .project .links { display: flex; gap: 16px; margin-top: 2px; }
+  .project .links a { font-size: 0.86rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+  .project .links a:hover { text-decoration: underline; }
+
+  /* ---- Services ---- */
+  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 36px; }
+  .svc { border: 1px solid var(--line); border-radius: 14px; padding: 28px; background: var(--surface); display: flex; flex-direction: column; min-width: 0; }
+  .svc.feature { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+  .svc .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .svc h3 { font-size: 1.25rem; }
+  .svc .badge { font-family: var(--mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.04em; background: var(--accent); color: var(--accent-ink); padding: 3px 8px; border-radius: 5px; }
+  .svc .desc { color: var(--muted); font-size: 0.92rem; margin-top: 8px; }
+  .svc .svc-value { margin-top: 18px; font-family: var(--display); font-weight: 600; font-size: 1.05rem; line-height: 1.35; letter-spacing: -0.01em; }
+  .svc .svc-value small { display: block; margin-top: 4px; font-family: var(--body); font-weight: 500; font-size: 0.85rem; color: var(--muted); }
+  .svc ul { list-style: none; padding: 0; margin: 18px 0 22px; display: flex; flex-direction: column; gap: 9px; }
+  .svc li { font-size: 0.9rem; display: flex; gap: 9px; align-items: flex-start; }
+  .svc li::before { content: "✓"; color: var(--accent); font-weight: 700; }
+  .svc .svc-btn { margin-top: auto; text-align: center; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 12px; border-radius: 9px; }
+  .svc .svc-btn.dark { background: var(--band); color: var(--band-fg); }
+  .svc .svc-btn.solid { background: var(--accent); color: var(--accent-ink); }
+
+  /* ---- Contact ---- */
+  .contact { background: var(--band); color: var(--band-fg); }
+  .contact .wrap { padding-block: clamp(50px, 8vw, 84px); text-align: center; }
+  .contact h2 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -0.02em; }
+  .contact h2 em { font-style: normal; color: var(--accent); }
+  .contact p { color: var(--band-muted); max-width: 44ch; margin: 18px auto 28px; }
+  .contact .email { font-family: var(--mono); font-size: 1.1rem; color: var(--accent); word-break: break-all; text-decoration: none; }
+  .contact .email:hover { text-decoration: underline; }
+  .socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .socials a { font-size: 0.88rem; font-weight: 500; color: var(--band-fg); text-decoration: none; border: 1px solid var(--band-line); padding: 10px 18px; border-radius: 9px; transition: border-color .15s, color .15s; }
+  .socials a:hover { border-color: var(--accent); color: var(--accent); }
+
+  footer { background: var(--band); color: var(--band-muted); border-top: 1px solid var(--band-line); }
+  footer .wrap { padding-block: 26px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; font-size: 0.84rem; }
+  footer .fnav { display: flex; gap: 18px; flex-wrap: wrap; }
+  footer a { text-decoration: none; color: var(--band-muted); }
+  footer a:hover { color: var(--band-fg); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-inner">
+    <div class="logo">Reuben<b>Neequaye</b></div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#focus">Focus</a>
+      <a href="#work">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#contact" class="btn-touch">Get in Touch</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-left">
+      <div class="avail">Available for freelance projects</div>
+      <h1>Reuben Kotei<br>Neequaye</h1>
+      <p class="bio">I'm a web developer and computer science student at the University of Ghana. I build fast, clean websites for people and small businesses that look great on every screen — and that customers actually enjoy using.</p>
+      <div class="hero-cta"><a href="#contact" class="primary">Start a project</a><a href="#work" class="ghost">See my work</a></div>
+      
+      <div class="stack" aria-label="Tools I use">
+        <div class="tile" title="HTML" aria-label="HTML">HTML</div>
+        <div class="tile" title="CSS" aria-label="CSS">CSS</div>
+        <div class="tile" title="JavaScript" aria-label="JavaScript">JS</div>
+        <div class="tile dark" title="React" aria-label="React">Re</div>
+        <div class="tile" title="Node.js" aria-label="Node.js">Node</div>
+        <div class="tile dark" title="Git" aria-label="Git">Git</div>
+        <div class="tile" title="SQL" aria-label="SQL">SQL</div>
+        <div class="tile" title="Tailwind CSS" aria-label="Tailwind CSS">TW</div>
+        <div class="tile dark" title="Figma" aria-label="Figma">Fig</div>
+        <div class="tile" title="Vercel" aria-label="Vercel">▲</div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="reuben.jpg" alt="Portrait of Reuben Kotei Neequaye">
+    </div>
+  </div>
+</header>
+
+<div class="band" id="focus">
+  <div class="wrap">
+    <div class="eyebrow">Technical Focus</div>
+    <p class="lead">I build end-to-end web experiences, focused on clarity, speed, and solid structure.</p>
+    <div class="accordion">
+      <details open>
+        <summary>Frontend Development <span class="mk">+</span></summary>
+        <div class="inner">I build responsive, accessible interfaces with HTML, CSS, and JavaScript — and React when a project needs it. I care about layouts that hold up on any screen and pages that load fast.</div>
+      </details>
+      <details>
+        <summary>Backend &amp; APIs <span class="mk">+</span></summary>
+        <div class="inner">I'm growing into the back end — writing server logic and REST APIs with Node.js and Express, connected to SQL or MongoDB databases, so the front end always has reliable data to work with.</div>
+      </details>
+      <details>
+        <summary>Responsive Design <span class="mk">+</span></summary>
+        <div class="inner">Every site I build is designed mobile-first and tested across phone, tablet, and desktop, so it looks intentional no matter where it's opened.</div>
+      </details>
+      <details>
+        <summary>Clean Code &amp; Tools <span class="mk">+</span></summary>
+        <div class="inner">I work with Git and GitHub for version control, and use modern tooling to keep code readable and maintainable — the kind another developer could pick up without confusion.</div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="sec-eyebrow">Projects I have built</div>
+    <p class="sec-lead">A selection of work that shows what I can design and ship.</p>
+    <div class="projects">
+      <article class="project">
+        <div class="thumb"><img src="brewline-logo.png" alt="Brewline logo" style="width:auto;height:88px;"></div>
+        <div class="pbody">
+          <h3>Brewline — Coffee &amp; Kitchen</h3>
+          <p>A full landing page for a specialty coffee bar in Osu, Accra. Hero, a full menu with live pricing, the café's story, opening hours, and a working reservations form — fully responsive and deployed on GitHub Pages.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <div class="links"><a href="https://reuben290.github.io/Brewline/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/reuben290/Brewline" target="_blank" rel="noopener">Code ↗</a></div>
+        </div>
+      </article>
+      <article class="project">
+        <div class="thumb" style="background:#f0ece1;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="82" height="82" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Tally logo">
+            <g stroke="#23272e" stroke-width="1" stroke-linecap="butt" opacity=".9">
+              <path d="M14 20h48M14 27h48M14 34h48M14 41h48M14 48h48M20 20v28M32 20v28M44 20v28M56 24v24"/>
+            </g>
+            <g stroke="#23272e" stroke-width="3.2">
+              <path d="M14 15v45M26 6v54M38 6v54M50 6v43"/>
+              <path d="M2 51 62 18"/>
+            </g>
+            <path d="M14 15V3M8.5 10 14 2.5l5.5 7.5" stroke="#3f7a52" stroke-width="3.2"/>
+            <path d="M50 49v12M44.5 54 50 61.5l5.5-7.5" stroke="#c0563f" stroke-width="3.2"/>
+          </svg>
+        </div>
+        <div class="pbody">
+          <h3>Tally — Personal Ledger</h3>
+          <p>A personal-finance dashboard to track income and expenses: live balance, a cash-flow chart, spending by category, and a filterable transaction ledger with CSV import/export. Data is saved in the browser, and it's deployed on GitHub Pages.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>localStorage</span></div>
+          <div class="links"><a href="https://reuben290.github.io/Tally/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/reuben290/Tally" target="_blank" rel="noopener">Code ↗</a></div>
+        </div>
+      </article>
+      <article class="project">
+        <div class="thumb" style="background:#f0ece1;"><img src="skycast-logo.png" alt="SkyCast logo" style="width:auto;height:76px;"></div>
+        <div class="pbody">
+          <h3>SkyCast — Live Weather</h3>
+          <p>Search any city and get its live conditions — temperature, humidity, and wind — pulled from a real public weather API. Includes one-tap geolocation, a °C/°F toggle, and clean loading and error states. Deployed on GitHub Pages.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Open-Meteo API</span></div>
+          <div class="links"><a href="https://reuben290.github.io/SkyCast/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/reuben290/SkyCast" target="_blank" rel="noopener">Code ↗</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="sec-eyebrow">How I can help</div>
+    <p class="sec-lead">Simple, focused web work for people and small businesses.</p>
+    <div class="services">
+      <div class="svc">
+        <div class="top"><h3>Landing Page</h3></div>
+        <p class="desc">A single, polished, mobile-friendly page to promote a product, service, or event.</p>
+        <div class="svc-value">Scoped to your project <small>Tell me what you need and I'll send a clear quote.</small></div>
+        <ul>
+          <li>Responsive on all devices</li>
+          <li>Clean, modern design</li>
+          <li>Contact form or booking link</li>
+          <li>Delivered ready to launch</li>
+        </ul>
+        <a href="#contact" class="svc-btn dark">Get a quote</a>
+      </div>
+      <div class="svc feature">
+        <div class="top"><h3>Business Website</h3><span class="badge">Most requested</span></div>
+        <p class="desc">A multi-page site for a small business — home, about, services, and contact.</p>
+        <div class="svc-value">Priced to fit your business <small>We'll talk through the scope, then I'll quote it.</small></div>
+        <ul>
+          <li>Up to 5 custom pages</li>
+          <li>Mobile-first, fast loading</li>
+          <li>Simple edits you can manage</li>
+          <li>Support after launch</li>
+        </ul>
+        <a href="#contact" class="svc-btn solid">Get a quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's build <em>something</em> together</h2>
+    <p>Need a website for your business, or have a project in mind? Send me a short note about what you need — I usually reply within a day with next steps and a clear quote.</p>
+    <a class="email" href="mailto:neequaye.dev@gmail.com?subject=Website%20project%20enquiry">neequaye.dev@gmail.com</a>
+    <div class="socials">
+      <a href="https://github.com/reuben290" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/reuben-neequaye-20b017404" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Reuben Kotei Neequaye. All rights reserved.</div>
+    <div class="fnav">
+      <a href="#home">Home</a>
+      <a href="#work">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
