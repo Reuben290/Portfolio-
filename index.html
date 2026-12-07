@@ -92,7 +92,34 @@
   .nav-links a:hover { color: var(--fg); }
   .btn-touch { background: var(--band); color: var(--band-fg); padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; text-decoration: none; transition: transform .12s; white-space: nowrap; }
   .btn-touch:hover { transform: translateY(-2px); }
-  @media (max-width: 760px) { .nav-links a:not(.btn-touch) { display: none; } }
+  nav { transition: box-shadow .25s, background .25s; }
+  nav.scrolled { box-shadow: 0 8px 24px color-mix(in srgb, var(--fg) 8%, transparent); }
+  .nav-links > a:not(.btn-touch), .dd-btn { position: relative; }
+  .nav-links > a:not(.btn-touch)::after, .dd-btn::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+  .nav-links > a:not(.btn-touch):hover::after, .dd:hover .dd-btn::after, .dd.open .dd-btn::after { transform: scaleX(1); }
+  .btn-touch:active, .hero-cta a:active, .svc-btn:active, .to-top:active { transform: scale(.96); }
+
+  /* Dropdowns */
+  .dd { position: relative; }
+  .dd-btn { background: none; border: 0; padding: 0; font: inherit; font-size: 0.9rem; font-weight: 500; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: color .15s; }
+  .dd-btn:hover, .dd.open .dd-btn { color: var(--fg); }
+  .dd-btn .chev { font-size: .7em; transition: transform .2s; }
+  .dd.open .chev { transform: rotate(180deg); }
+  .dd-menu { position: absolute; top: calc(100% + 14px); left: 50%; min-width: 240px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px color-mix(in srgb, var(--fg) 14%, transparent); opacity: 0; visibility: hidden; transform: translate(-50%, -6px); transition: opacity .18s, transform .18s, visibility .18s; z-index: 40; }
+  .dd-menu::before { content: ""; position: absolute; inset: -16px 0 auto; height: 16px; }
+  .dd:hover .dd-menu, .dd.open .dd-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .dd-menu a { display: flex; flex-direction: column; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: var(--fg); font-size: 0.9rem; font-weight: 600; transition: background .15s; }
+  .dd-menu a small { color: var(--muted); font-weight: 400; font-size: 0.78rem; }
+  .dd-menu a:hover { background: var(--accent-soft); }
+  .dd-menu hr { border: 0; border-top: 1px solid var(--line); margin: 6px 4px; }
+  .menu-btn { display: none; }
+  @media (max-width: 760px) {
+    .nav-links > a:not(.btn-touch), .nav-links > .dd:not(.mobile) { display: none; }
+    .menu-btn { display: inline-flex; }
+    .mobile .dd-menu { left: auto; right: 0; transform: translateY(-6px); }
+    .mobile:hover .dd-menu { opacity: 0; visibility: hidden; }
+    .mobile.open .dd-menu { opacity: 1; visibility: visible; transform: none; }
+  }
 
   /* ---- Hero ---- */
   .hero { padding-block: clamp(32px, 6vw, 60px); }
@@ -102,6 +129,8 @@
   .hero .bio { margin-top: 24px; max-width: 42ch; color: var(--fg); font-size: 1.02rem; }
   .stack { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 32px; max-width: 320px; }
   .stack .tile { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 10px; display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 0.72rem; color: var(--fg); background: var(--surface); }
+  .stack .tile { transition: transform .18s, border-color .18s, background .18s, color .18s; cursor: default; }
+  .stack .tile:hover { transform: translateY(-4px) rotate(-3deg); border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
   .stack .tile.dark { background: var(--band); color: var(--band-fg); border-color: var(--band); }
 
   .hero-photo { position: relative; min-height: 340px; border-radius: 14px; overflow: hidden; background: var(--accent); display: grid; place-items: center; }
@@ -131,6 +160,8 @@
   summary::-webkit-details-marker { display: none; }
   summary .mk { flex: none; width: 30px; height: 30px; display: grid; place-items: center; color: var(--accent); transition: transform .2s; font-size: 1.3rem; }
   details[open] summary .mk { transform: rotate(45deg); }
+  summary { transition: color .15s, padding-left .2s; }
+  summary:hover { color: var(--accent); padding-left: 10px; }
   details .inner { padding: 0 4px 24px; color: var(--band-muted); max-width: 60ch; font-size: 1rem; }
 
   /* ---- Sections ---- */
@@ -186,7 +217,56 @@
   footer a { text-decoration: none; color: var(--band-muted); }
   footer a:hover { color: var(--band-fg); }
 
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  /* Spotlight (dark sections) */
+  .spot { position: relative; isolation: isolate; overflow: hidden; }
+  .spot::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%); }
+  .spot:hover::before { opacity: 1; }
+  .svc { position: relative; isolation: isolate; transition: transform .2s, border-color .2s; }
+  .svc::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 14%, transparent), transparent 65%); }
+  .svc:hover::before { opacity: 1; }
+  .svc:hover, .svc.reveal.in:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .svc.reveal.in { transition: transform .2s, border-color .2s, opacity .7s; }
+
+  /* Tilt cards */
+  .projects { perspective: 1000px; }
+  .project.tilt { transform-style: preserve-3d; will-change: transform; transition: transform .35s ease, box-shadow .2s, opacity .7s ease; transition-delay: 0s; }
+  .project.tilt.reveal:not(.in) { transition-delay: var(--d, 0s); }
+  .project.tilt.tilting { transition: transform .08s linear, box-shadow .2s, opacity .7s; }
+  .project .glare { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .3s; background: radial-gradient(400px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.28), transparent 55%); mix-blend-mode: soft-light; }
+  .project { position: relative; }
+  .project:hover .glare { opacity: 1; }
+  .project .thumb img, .project .thumb svg { transition: transform .35s; }
+  .project:hover .thumb img, .project:hover .thumb svg { transform: scale(1.08); }
+
+  /* Magnetic */
+  .magnetic { display: inline-block; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  .magnetic.pulling { transition: transform .1s linear; }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Custom cursor */
+  .cursor-dot, .cursor-ring { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 100; border-radius: 50%; opacity: 0; transition: opacity .2s; }
+  .cursor-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; background: var(--accent); }
+  .cursor-ring { width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1.5px solid var(--accent); transition: opacity .2s, width .2s, height .2s, margin .2s, background .2s; }
+  .cursor-ring.hover { width: 60px; height: 60px; margin: -30px 0 0 -30px; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .cursor-ring.down { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+  .has-cursor .cursor-dot, .has-cursor .cursor-ring { opacity: 1; }
+  .has-cursor, .has-cursor a, .has-cursor button, .has-cursor summary { cursor: none; }
+
+  /* Back to top */
+  .to-top { position: fixed; right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); z-index: 50; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); font-size: 1.2rem; display: grid; place-items: center; cursor: pointer; box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 40%, transparent); opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .25s, transform .25s, visibility .25s; }
+  .to-top.show { opacity: 1; visibility: visible; transform: none; }
+  .to-top:hover { transform: translateY(-3px); }
+  .to-top svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+  .to-top circle { fill: none; stroke: var(--accent-ink); stroke-width: 2; opacity: .5; stroke-dasharray: 144.5; stroke-dashoffset: var(--prog, 144.5); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -196,9 +276,28 @@
     <div class="nav-links">
       <a href="#home">Home</a>
       <a href="#focus">Focus</a>
-      <a href="#work">Projects</a>
+      <div class="dd">
+        <button class="dd-btn" aria-expanded="false" aria-haspopup="true">Projects <span class="chev">▼</span></button>
+        <div class="dd-menu">
+          <a href="https://reuben290.github.io/Brewline/" target="_blank" rel="noopener">Brewline ↗<small>Coffee bar landing page</small></a>
+          <a href="https://reuben290.github.io/Tally/" target="_blank" rel="noopener">Tally ↗<small>Personal finance dashboard</small></a>
+          <a href="https://reuben290.github.io/SkyCast/" target="_blank" rel="noopener">SkyCast ↗<small>Live weather app</small></a>
+          <hr>
+          <a href="#work">See all projects</a>
+        </div>
+      </div>
       <a href="#services">Services</a>
-      <a href="#contact" class="btn-touch">Get in Touch</a>
+      <a href="#contact" class="btn-touch magnetic">Get in Touch</a>
+      <div class="dd mobile">
+        <button class="dd-btn menu-btn" aria-expanded="false" aria-haspopup="true" aria-label="Open menu">Menu <span class="chev">▼</span></button>
+        <div class="dd-menu">
+          <a href="#home">Home</a>
+          <a href="#focus">Focus</a>
+          <a href="#work">Projects</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
     </div>
   </div>
 </nav>
@@ -209,7 +308,7 @@
       <div class="avail">Available for freelance projects</div>
       <h1>Reuben Kotei<br>Neequaye</h1>
       <p class="bio">I'm a web developer and computer science student at the University of Ghana. I build fast, clean websites for people and small businesses that look great on every screen — and that customers actually enjoy using.</p>
-      <div class="hero-cta"><a href="#contact" class="primary">Start a project</a><a href="#work" class="ghost">See my work</a></div>
+      <div class="hero-cta"><a href="#contact" class="primary magnetic">Start a project</a><a href="#work" class="ghost magnetic">See my work</a></div>
       
       <div class="stack" aria-label="Tools I use">
         <div class="tile" title="HTML" aria-label="HTML">HTML</div>
@@ -230,7 +329,7 @@
   </div>
 </header>
 
-<div class="band" id="focus">
+<div class="band spot" id="focus">
   <div class="wrap">
     <div class="eyebrow">Technical Focus</div>
     <p class="lead">I build end-to-end web experiences, focused on clarity, speed, and solid structure.</p>
@@ -260,7 +359,7 @@
     <div class="sec-eyebrow">Projects I have built</div>
     <p class="sec-lead">A selection of work that shows what I can design and ship.</p>
     <div class="projects">
-      <article class="project">
+      <article class="project tilt">
         <div class="thumb"><img src="brewline-logo.png" alt="Brewline logo" style="width:auto;height:88px;"></div>
         <div class="pbody">
           <h3>Brewline — Coffee &amp; Kitchen</h3>
@@ -269,7 +368,7 @@
           <div class="links"><a href="https://reuben290.github.io/Brewline/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/reuben290/Brewline" target="_blank" rel="noopener">Code ↗</a></div>
         </div>
       </article>
-      <article class="project">
+      <article class="project tilt">
         <div class="thumb" style="background:#f0ece1;">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="82" height="82" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Tally logo">
             <g stroke="#23272e" stroke-width="1" stroke-linecap="butt" opacity=".9">
@@ -290,7 +389,7 @@
           <div class="links"><a href="https://reuben290.github.io/Tally/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/reuben290/Tally" target="_blank" rel="noopener">Code ↗</a></div>
         </div>
       </article>
-      <article class="project">
+      <article class="project tilt">
         <div class="thumb" style="background:#f0ece1;"><img src="skycast-logo.png" alt="SkyCast logo" style="width:auto;height:76px;"></div>
         <div class="pbody">
           <h3>SkyCast — Live Weather</h3>
@@ -336,11 +435,11 @@
   </div>
 </section>
 
-<section class="contact" id="contact">
+<section class="contact spot" id="contact">
   <div class="wrap">
     <h2>Let's build <em>something</em> together</h2>
     <p>Need a website for your business, or have a project in mind? Send me a short note about what you need — I usually reply within a day with next steps and a clear quote.</p>
-    <a class="email" href="mailto:neequaye.dev@gmail.com?subject=Website%20project%20enquiry">neequaye.dev@gmail.com</a>
+    <a class="email magnetic" href="mailto:neequaye.dev@gmail.com?subject=Website%20project%20enquiry">neequaye.dev@gmail.com</a>
     <div class="socials">
       <a href="https://github.com/reuben290" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/reuben-neequaye-20b017404" target="_blank" rel="noopener">LinkedIn</a>
@@ -360,5 +459,91 @@
   </div>
 </footer>
 
+<button class="to-top" aria-label="Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/></svg>↑</button>
+<div class="cursor-dot" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Sticky nav shadow + back-to-top
+  const nav = document.querySelector('nav'), top = document.querySelector('.to-top');
+  const onScroll = () => {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle('scrolled', y > 10);
+    top.classList.toggle('show', y > 600);
+    top.style.setProperty('--prog', 144.5 * (1 - (max > 0 ? y / max : 0)));
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  top.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
+  // Dropdowns (click/tap + keyboard; hover handled in CSS)
+  const dds = document.querySelectorAll('.dd');
+  const closeAll = except => dds.forEach(d => { if (d !== except) { d.classList.remove('open'); d.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); } });
+  dds.forEach(dd => {
+    const btn = dd.querySelector('.dd-btn');
+    btn.addEventListener('click', e => { e.stopPropagation(); const o = dd.classList.toggle('open'); btn.setAttribute('aria-expanded', o); closeAll(dd); });
+    dd.querySelectorAll('.dd-menu a').forEach(a => a.addEventListener('click', () => closeAll()));
+  });
+  document.addEventListener('click', () => closeAll());
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+
+  // Scroll reveal
+  const targets = document.querySelectorAll('.band .eyebrow, .band .lead, details, .sec-eyebrow, .sec-lead, .project, .svc, .contact h2, .contact p, .contact .email, .socials');
+  if (!reduce && 'IntersectionObserver' in window) {
+    const groups = new Map();
+    targets.forEach(el => {
+      const g = el.parentElement; const i = groups.get(g) || 0; groups.set(g, i + 1);
+      el.style.setProperty('--d', (i * 0.09) + 's'); el.classList.add('reveal');
+    });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(el => io.observe(el));
+  }
+
+  if (!fine || reduce) return; // pointer effects only for mouse users
+
+  // Spotlight
+  document.querySelectorAll('.spot, .svc').forEach(el => el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+
+  // Tilt cards
+  document.querySelectorAll('.tilt').forEach(card => {
+    const glare = document.createElement('span'); glare.className = 'glare'; card.appendChild(glare);
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.classList.add('tilting');
+      card.style.transform = `rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 12}deg) translateY(-4px)`;
+      card.style.setProperty('--gx', x * 100 + '%'); card.style.setProperty('--gy', y * 100 + '%');
+    });
+    card.addEventListener('pointerleave', () => { card.classList.remove('tilting'); card.style.transform = ''; });
+  });
+
+  // Magnetic buttons
+  document.querySelectorAll('.magnetic').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      el.classList.add('pulling'); el.style.transform = `translate(${dx * 0.3}px, ${dy * 0.4}px)`;
+    });
+    el.addEventListener('pointerleave', () => { el.classList.remove('pulling'); el.style.transform = ''; });
+  });
+
+  // Custom cursor
+  const dot = document.querySelector('.cursor-dot'), ring = document.querySelector('.cursor-ring');
+  let mx = -100, my = -100, rx = mx, ry = my;
+  addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY; document.body.classList.add('has-cursor');
+    dot.style.transform = `translate(${mx}px, ${my}px)`;
+    ring.classList.toggle('hover', !!e.target.closest('a, button, summary, .tilt, .tile'));
+  });
+  document.addEventListener('pointerleave', () => document.body.classList.remove('has-cursor'));
+  addEventListener('pointerdown', () => ring.classList.add('down'));
+  addEventListener('pointerup', () => ring.classList.remove('down'));
+  (function loop() { rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18; ring.style.transform = `translate(${rx}px, ${ry}px)`; requestAnimationFrame(loop); })();
+})();
+</script>
 </body>
 </html>
